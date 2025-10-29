@@ -105,9 +105,11 @@ const TransactionPanel = ({ onBuyHolding, onAddDeposit, freeCash }: TransactionP
   const buttonClass = (type: string) => 
     `w-full py-2 px-4 rounded-md font-semibold transition-colors text-sm ${actionType === type ? 'bg-sky-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`;
 
+  const isAmountInvalid = parseFloat(depositAmount) <= 0 || isNaN(parseFloat(depositAmount));
+
   return (
     // MODIFIED: Main container now has fixed height and flexbox layout to match other panels.
-    <div className="bg-white rounded-lg shadow-md flex flex-col h-[480px]">
+    <div className="bg-white rounded-lg shadow-md flex flex-col h-[489px]">
       {/* MODIFIED: Added a header that matches the other panels. */}
       <h2 className="text-xl mb-2 pb-3 border-b border-gray-200 px-6 pt-4">Transactions</h2>
       
@@ -169,7 +171,11 @@ const TransactionPanel = ({ onBuyHolding, onAddDeposit, freeCash }: TransactionP
               step="0.01"
               required
             />
-            <button type="submit" className="w-full bg-sky-600 text-white py-1.5 rounded-md hover:bg-sky-700 transition font-semibold text-[15px]">
+            <button 
+              type="submit" 
+              className="w-full bg-sky-600 text-white py-1.5 rounded-md hover:bg-sky-700 transition font-semibold text-[15px] disabled:bg-gray-400 disabled:cursor-not-allowed"
+              disabled={isAmountInvalid} // Add this line to disable the button when the amount is invalid
+            >
               Add Deposit
             </button>
           </form>

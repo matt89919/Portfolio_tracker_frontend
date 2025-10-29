@@ -255,7 +255,7 @@ function App() {
       <div className="max-w-8xl mx-auto">
         <div className="relative mb-6">
           <MarketStatus />
-          <h1 className="text-3xl text-center text-gray-800">My Stock Portfolio</h1>
+          <h1 className="text-3xl text-center text-gray-800">Portfolio Overview</h1>
         </div>
         
         {error && <p className="text-center text-red-500 bg-red-100 p-3 rounded-md">{error}</p>}
