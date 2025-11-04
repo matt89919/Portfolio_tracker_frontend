@@ -109,12 +109,12 @@ const TransactionPanel = ({ onBuyHolding, onAddDeposit, freeCash }: TransactionP
 
   return (
     // MODIFIED: Main container now has fixed height and flexbox layout to match other panels.
-    <div className="bg-white rounded-lg shadow-md flex flex-col h-[489px]">
+    <div className="bg-white rounded-lg shadow-md flex flex-col h-[489px] shadow-md px-6 py-3">
       {/* MODIFIED: Added a header that matches the other panels. */}
-      <h2 className="text-xl mb-2 pb-3 border-b border-gray-200 px-6 pt-4">Transactions</h2>
+      <h2 className="text-xl mb-1 pb-3 border-b border-gray-200">Transactions</h2>
       
       {/* MODIFIED: Wrapped content in a scrollable div with padding. */}
-      <div className="flex-grow overflow-auto px-6 py-4">
+      <div className="flex-grow overflow-auto py-2">
         <div className="grid grid-cols-3 gap-2 mb-4">
           <button onClick={() => setActionType('stock')} className={buttonClass('stock')}>Buy Stock</button>
           <button onClick={() => setActionType('option')} className={buttonClass('option')}>Buy Option</button>

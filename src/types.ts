@@ -71,3 +71,14 @@ export interface PortfolioSummaryData {
   free_cash: number; // Added this field to match backend response
 }
 
+export interface BenchmarkHistoryPoint {
+  date: string;
+  price: number;
+}
+
+// Update the PortfolioHistoryPoint to include the benchmark
+export interface CombinedHistoryPoint {
+  date: number;
+  portfolio: number;
+  benchmark: number;
+}

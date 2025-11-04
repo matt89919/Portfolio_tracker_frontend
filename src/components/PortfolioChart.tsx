@@ -32,10 +32,10 @@ const renderCustomizedLabel = (props: any) => {
         fill="white"
         dominantBaseline="central"
       >
-        <tspan x={x} dy="-0.7em" fontSize="14px" fontWeight="semibold">
+        <tspan x={x} dy="-0.7em" fontSize="11px" fontWeight="semibold">
           {displayName}
         </tspan>
-        <tspan x={x} dy="1.4em" fontSize="12px" opacity={0.8}>
+        <tspan x={x} dy="1.4em" fontSize="10px" opacity={0.8}>
           {`${(percent * 100).toFixed(1)}%`}
         </tspan>
       </text>
@@ -61,8 +61,8 @@ const renderCustomizedLabel = (props: any) => {
       <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={props.fill} fill="none" opacity={0.7} />
       <circle cx={sx} cy={sy} r={2} fill={props.fill} stroke="none" />
       <text x={ex + (Math.cos(-midAngle * RADIAN) > 0 ? 3 : -3)} y={ey} textAnchor={textAnchor} fill="#374151" dominantBaseline="central">
-        <tspan fontSize="12px" fontWeight="bold" fill={props.fill}>{displayName}</tspan>
-        <tspan fontSize="11px" fill="#6b7280">{` (${(percent * 100).toFixed(1)}%)`}</tspan>
+        <tspan fontSize="11px" fontWeight="bold" fill={props.fill}>{displayName}</tspan>
+        <tspan fontSize="10px" fill="#6b7280">{` (${(percent * 100).toFixed(1)}%)`}</tspan>
       </text>
     </g>
   );
@@ -92,7 +92,7 @@ const PortfolioChart = ({ holdings }: PortfolioChartProps) => {
   const dynamicOuterRadius = Math.min(chartSize.width, chartSize.height) / 2 * 0.7; // Use 70% of half the smallest dimension
 
   return (
-    <div className="bg-white rounded-lg shadow-md px-6 py-4">
+    <div className="bg-white rounded-lg shadow-md px-6 py-3 h-[489px]">
       <h2 className="text-xl mb-4 pb-3 border-b border-gray-200">Portfolio Allocation</h2>
       {/* Attach ref to the div that contains ResponsiveContainer */}
       <div ref={chartRef} style={{ width: '100%', height: 400 }}>
@@ -102,7 +102,7 @@ const PortfolioChart = ({ holdings }: PortfolioChartProps) => {
               data={holdings}
               dataKey="current_value"
               nameKey="instrument_name"
-              cx="50%"
+              cx="40%"
               cy="50%"
               outerRadius={dynamicOuterRadius} // Use the dynamic radius here
               fill="#8884d8"
